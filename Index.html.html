@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vật Lý 9: Hiện Tượng Khúc Xạ Ánh Sáng</title>
+    <!-- Sử dụng Tailwind CSS CDN để thiết kế giao diện hiện đại -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome cho các biểu tượng -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        canvas {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: #f8fafc;
+            width: 100% !important;
+            height: auto !important;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header class="gradient-bg text-white py-8 px-4 text-center shadow-lg mb-8">
+        <div class="max-w-4xl mx-auto">
+            <span class="bg-emerald-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Vật Lý lớp 9</span>
+            <h1 class="text-3xl md:text-5xl font-bold mt-4 mb-2">Hiện Tượng Khúc Xạ Ánh Sáng</h1>
+            <p class="text-slate-300 text-lg">Khám phá sự kỳ diệu của ánh sáng khi đi qua mặt phân cách hai môi trường.</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-20">
+
+        <!-- 1. HOẠT ĐỘNG MỞ ĐẦU: THÍ NGHIỆM ẢO -->
+        <section id="simulation" class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="bg-sky-500 p-2 rounded-lg text-white mr-4">
+                    <i class="fas fa-flask-vial fa-fw"></i>
+                </div>
+                <h2 class="text-2xl font-bold">1. Phòng Thí Nghiệm Ảo</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 bg-white p-6 rounded-2xl shadow-xl">
+                <!-- Cột trái: Canvas mô phỏng -->
+                <div class="lg:col-span-2 relative">
+                    <canvas id="opticsCanvas" width="600" height="400" class="w-full h-full"></canvas>
+                    <div class="absolute top-4 left-4 flex gap-4">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-md text-sm font-semibold border border-blue-200">Môi trường 1: Không khí (n₁ ≈ 1)</span>
+                    </div>
+                    <div class="absolute bottom-4 left-4 flex gap-4">
+                        <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-md text-sm font-semibold border border-emerald-200">Môi trường 2: Nước (n₂ ≈ 1.33)</span>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Điều khiển và Số liệu -->
+                <div class="flex flex-col justify-center space-y-6 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-4 uppercase tracking-wide">
+                            Điều chỉnh Góc Tới (i): <span id="angleValue" class="text-sky-600 text-xl font-black">30°</span>
+                        </label>
+                        <input type="range" id="angleSlider" min="0" max="80" value="30" 
+                            class="w-full h-3 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-sky-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-t-4 border-orange-400">
+                            <p class="text-xs text-slate-500 uppercase font-bold">Góc tới (i)</p>
+                            <p id="iDisplay" class="text-2xl font-bold text-slate-800">30°</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-t-4 border-sky-400">
+                            <p class="text-xs text-slate-500 uppercase font-bold">Góc khúc xạ (r)</p>
+                            <p id="rDisplay" class="text-2xl font-bold text-slate-800">22.1°</p>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-600 italic bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Quan sát: Khi truyền từ không khí sang nước, góc khúc xạ <b>r luôn nhỏ hơn</b> góc tới <b>i</b>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HÌNH THÀNH KIẾN THỨC -->
+        <section id="theory" class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="bg-emerald-500 p-2 rounded-lg text-white mr-4">
+                    <i class="fas fa-book-open fa-fw"></i>
+                </div>
+                <h2 class="text-2xl font-bold">2. Kiến Thức Trọng Tâm</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-emerald-500 hover:shadow-lg transition-shadow">
+                    <h3 class="text-lg font-bold text-emerald-700 mb-3 underline">Khái niệm</h3>
+                    <p class="leading-relaxed">Hiện tượng tia sáng truyền từ môi trường trong suốt này sang môi trường trong suốt khác bị <b>gãy khúc tại mặt phân cách</b> giữa hai môi trường gọi là hiện tượng khúc xạ ánh sáng.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-blue-500 hover:shadow-lg transition-shadow">
+                    <h3 class="text-lg font-bold text-blue-700 mb-3 underline">Không khí &rarr; Nước/Thủy tinh</h3>
+                    <ul class="list-disc ml-5 space-y-2">
+                        <li>Tia khúc xạ nằm trong mặt phẳng tới.</li>
+                        <li>Góc khúc xạ <b>nhỏ hơn</b> góc tới (<b>r < i</b>).</li>
+                        <li>Tia khúc xạ lệch lại gần pháp tuyến hơn.</li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-amber-500 hover:shadow-lg transition-shadow">
+                    <h3 class="text-lg font-bold text-amber-700 mb-3 underline">Nước/Thủy tinh &rarr; Không khí</h3>
+                    <ul class="list-disc ml-5 space-y-2">
+                        <li>Góc khúc xạ <b>lớn hơn</b> góc tới (<b>r > i</b>).</li>
+                        <li>Tia khúc xạ lệch ra xa pháp tuyến hơn.</li>
+                    </ul>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-b-4 border-red-500 hover:shadow-lg transition-shadow">
+                    <h3 class="text-lg font-bold text-red-700 mb-3 underline">Trường hợp đặc biệt</h3>
+                    <p class="leading-relaxed font-semibold text-red-600">Khi góc tới i = 0° (tia tới vuông góc với mặt phân cách):</p>
+                    <p>Tia sáng truyền thẳng, không xảy ra hiện tượng khúc xạ.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRÒ CHƠI CỦNG CỐ -->
+        <section id="quiz" class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-2xl border-2 border-sky-100">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-black text-slate-800 italic uppercase tracking-tighter">
+                    <i class="fas fa-gamepad mr-2 text-sky-500"></i>Thử Thách Kiến Thức
+                </h2>
+                <div class="h-1 w-24 bg-sky-500 mx-auto mt-2"></div>
+            </div>
+
+            <div id="quiz-container">
+                <div id="question-box" class="mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <span id="question-number" class="bg-sky-100 text-sky-700 px-3 py-1 rounded-full text-sm font-bold">Câu hỏi 1/4</span>
+                        <span id="score-display" class="font-bold text-emerald-600">Điểm: 0</span>
+                    </div>
+                    <h3 id="question-text" class="text-xl font-semibold mb-6">Đang tải câu hỏi...</h3>
+                    <div id="options-grid" class="grid grid-cols-1 gap-4">
+                        <!-- Đáp án sẽ được render bằng JS -->
+                    </div>
+                </div>
+
+                <div id="feedback" class="hidden p-4 rounded-xl mb-6 text-center font-medium"></div>
+
+                <div id="next-container" class="hidden text-center">
+                    <button id="next-btn" class="bg-sky-600 hover:bg-sky-700 text-white px-8 py-3 rounded-full font-bold shadow-lg transition-all">
+                        Câu hỏi tiếp theo <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kết quả cuối cùng -->
+            <div id="result-screen" class="hidden text-center py-10">
+                <i class="fas fa-trophy text-6xl text-yellow-400 mb-4"></i>
+                <h3 class="text-3xl font-bold mb-2">Hoàn thành!</h3>
+                <p id="final-score" class="text-xl mb-6 font-medium">Bạn đạt được 0/4 câu đúng.</p>
+                <button onclick="restartQuiz()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3 rounded-full font-bold shadow-lg transition-all">
+                    Làm lại bài tập
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-8 text-center">
+        <p>© 2023 - Bài giảng số tương tác Vật Lý 9</p>
+        <p class="text-sm mt-2 font-light italic">Thiết kế bởi Chuyên gia Giáo dục & Công nghệ</p>
+    </footer>
+
+    <script>
+        /** 
+         * PHẦN 1: LOGIC THÍ NGHIỆM ẢO 
+         */
+        const canvas = document.getElementById('opticsCanvas');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('angleSlider');
+        const angleValueDisplay = document.getElementById('angleValue');
+        const iDisplay = document.getElementById('iDisplay');
+        const rDisplay = document.getElementById('rDisplay');
+
+        const n1 = 1.0;  // Không khí
+        const n2 = 1.33; // Nước
+
+        function drawSimulation() {
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = 180;
+
+            // Xóa canvas
+            ctx.clearRect(0, 0, width, height);
+
+            // Vẽ môi trường nước (nửa dưới)
+            ctx.fillStyle = '#e0f2fe';
+            ctx.fillRect(0, centerY, width, centerY);
+
+            // Vẽ mặt phân cách
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#64748b';
+            ctx.stroke();
+
+            // Vẽ pháp tuyến (đường đứt nét)
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(centerX, 20);
+            ctx.lineTo(centerX, height - 20);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Lấy góc tới từ slider (đổi sang radian)
+            const angleI_deg = parseInt(slider.value);
+            const angleI_rad = (angleI_deg * Math.PI) / 180;
+
+            // Tính góc khúc xạ r theo định luật Snell: n1*sin(i) = n2*sin(r)
+            const sinR = (n1 * Math.sin(angleI_rad)) / n2;
+            const angleR_rad = Math.asin(sinR);
+            const angleR_deg = (angleR_rad * 180) / Math.PI;
+
+            // Cập nhật hiển thị số liệu
+            angleValueDisplay.innerText = angleI_deg + '°';
+            iDisplay.innerText = angleI_deg + '°';
+            rDisplay.innerText = angleR_deg.toFixed(1) + '°';
+
+            // Vẽ tia tới (Màu đỏ cam)
+            const startX = centerX - radius * Math.sin(angleI_rad);
+            const startY = centerY - radius * Math.cos(angleI_rad);
+            
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(centerX, centerY);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#f97316';
+            ctx.stroke();
+
+            // Vẽ mũi tên tia tới
+            drawArrow(ctx, startX, startY, centerX, centerY, 10);
+
+            // Vẽ tia khúc xạ (Màu xanh dương)
+            if (angleI_deg > 0) {
+                const endX = centerX + radius * Math.sin(angleR_rad);
+                const endY = centerY + radius * Math.cos(angleR_rad);
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(endX, endY);
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#0ea5e9';
+                ctx.stroke();
+                
+                // Vẽ mũi tên tia khúc xạ
+                drawArrow(ctx, centerX, centerY, endX, endY, 10);
+
+                // Vẽ cung tròn góc tới i
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 40, -Math.PI/2, -Math.PI/2 - angleI_rad, true);
+                ctx.strokeStyle = '#f97316';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.fillText("i", centerX - 15, centerY - 45);
+
+                // Vẽ cung tròn góc khúc xạ r
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 40, Math.PI/2, Math.PI/2 - angleR_rad, true);
+                ctx.strokeStyle = '#0ea5e9';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.fillText("r", centerX + 10, centerY + 55);
+            } else {
+                // Trường hợp i = 0, tia sáng truyền thẳng
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(centerX, centerY + radius);
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#0ea5e9';
+                ctx.stroke();
+                drawArrow(ctx, centerX, centerY, centerX, centerY + radius, 10);
+            }
+
+            // Ghi chú Điểm tới O
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 14px Lexend';
+            ctx.fillText("I", centerX + 10, centerY - 10);
+            ctx.fillText("S", startX - 10, startY - 10);
+            ctx.fillText("K", centerX + radius * Math.sin(angleR_rad) + 5, centerY + radius * Math.cos(angleR_rad) + 15);
+            ctx.font = '12px Lexend';
+            ctx.fillText("N", centerX - 5, 15);
+            ctx.fillText("N'", centerX - 5, height - 5);
+        }
+
+        function drawArrow(context, fromx, fromy, tox, toy, r) {
+            const x_center = (fromx + tox) / 2;
+            const y_center = (fromy + toy) / 2;
+            let angle = Math.atan2(toy - fromy, tox - fromx);
+            context.beginPath();
+            context.moveTo(x_center, y_center);
+            context.lineTo(x_center - r * Math.cos(angle - Math.PI / 6), y_center - r * Math.sin(angle - Math.PI / 6));
+            context.moveTo(x_center, y_center);
+            context.lineTo(x_center - r * Math.cos(angle + Math.PI / 6), y_center - r * Math.sin(angle + Math.PI / 6));
+            context.stroke();
+        }
+
+        slider.addEventListener('input', drawSimulation);
+        window.addEventListener('load', drawSimulation);
+
+        /** 
+         * PHẦN 2: LOGIC MINI-GAME TRẮC NGHIỆM 
+         */
+        const quizData = [
+            {
+                question: "Khi tia sáng truyền từ không khí vào nước, kết luận nào sau đây là ĐÚNG?",
+                options: [
+                    "Góc khúc xạ lớn hơn góc tới (r > i)",
+                    "Góc khúc xạ bằng góc tới (r = i)",
+                    "Góc khúc xạ nhỏ hơn góc tới (r < i)",
+                    "Tia sáng không bị gãy khúc"
+                ],
+                correct: 2,
+                explanation: "Vì nước có môi trường chiết quang hơn không khí, nên tia sáng bị lệch gần pháp tuyến hơn, làm cho góc r < i."
+            },
+            {
+                question: "Hiện tượng khúc xạ ánh sáng xảy ra tại đâu?",
+                options: [
+                    "Tại vị trí nguồn sáng",
+                    "Tại mặt phân cách giữa hai môi trường trong suốt",
+                    "Trong lòng môi trường nước",
+                    "Trong lòng môi trường không khí"
+                ],
+                correct: 1,
+                explanation: "Hiện tượng khúc xạ chỉ xảy ra tại bề mặt ngăn cách khi tia sáng đi từ môi trường này sang môi trường khác."
+            },
+            {
+                question: "Nếu tia sáng truyền vuông góc với mặt phân cách (i = 0°), góc khúc xạ sẽ bằng bao nhiêu?",
+                options: [
+                    "0°",
+                    "30°",
+                    "45°",
+                    "90°"
+                ],
+                correct: 0,
+                explanation: "Đây là trường hợp đặc biệt, tia sáng truyền thẳng nên góc khúc xạ r = 0°."
+            },
+            {
+                question: "Trong hiện tượng khúc xạ, tia tới và tia khúc xạ nằm như thế nào đối với pháp tuyến?",
+                options: [
+                    "Nằm cùng một phía so với pháp tuyến",
+                    "Nằm ở hai phía khác nhau so với pháp tuyến",
+                    "Trùng với pháp tuyến",
+                    "Luôn vuông góc với pháp tuyến"
+                ],
+                correct: 1,
+                explanation: "Tia tới và tia khúc xạ luôn nằm ở hai phía khác nhau của đường pháp tuyến tại điểm tới."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizData[currentQuestion];
+            document.getElementById('question-number').innerText = `Câu hỏi ${currentQuestion + 1}/${quizData.length}`;
+            document.getElementById('question-text').innerText = q.question;
+            
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-sky-400 hover:bg-sky-50 transition-all flex items-center";
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center mr-4 font-bold text-slate-500">${String.fromCharCode(65 + index)}</span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsGrid.appendChild(btn);
+            });
+
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('next-container').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIndex, btn) {
+            if (answered) return;
+            answered = true;
+
+            const correctIndex = quizData[currentQuestion].correct;
+            const feedback = document.getElementById('feedback');
+            const allBtns = document.querySelectorAll('.option-btn');
+
+            if (selectedIndex === correctIndex) {
+                score++;
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.innerHTML = `<i class="fas fa-check-circle mr-2"></i> Chính xác! ${quizData[currentQuestion].explanation}`;
+                feedback.className = "p-4 rounded-xl mb-6 text-center font-medium bg-emerald-100 text-emerald-700 block";
+            } else {
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('border-red-500', 'bg-red-50');
+                // Hiển thị đáp án đúng
+                allBtns[correctIndex].classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.innerHTML = `<i class="fas fa-times-circle mr-2"></i> Rất tiếc! ${quizData[currentQuestion].explanation}`;
+                feedback.className = "p-4 rounded-xl mb-6 text-center font-medium bg-red-100 text-red-700 block";
+            }
+
+            document.getElementById('score-display').innerText = `Điểm: ${score}`;
+            document.getElementById('next-container').classList.remove('hidden');
+            
+            if (currentQuestion === quizData.length - 1) {
+                document.getElementById('next-btn').innerText = "Xem kết quả cuối cùng";
+            }
+        }
+
+        document.getElementById('next-btn').onclick = () => {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        };
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultScreen = document.getElementById('result-screen');
+            resultScreen.classList.remove('hidden');
+            document.getElementById('final-score').innerText = `Bạn đã trả lời đúng ${score}/${quizData.length} câu hỏi.`;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score-display').innerText = `Điểm: 0`;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Khởi tạo Quiz khi tải trang
+        loadQuestion();
+    </script>
+</body>
+</html>
